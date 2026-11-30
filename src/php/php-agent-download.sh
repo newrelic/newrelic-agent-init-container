@@ -18,7 +18,7 @@ elif [[ ! $libc =~ ^(musl|gnu)$ ]]; then
 fi
 
 if [ -z "$version" ]; then
-  latest=$(wget -c https://download.newrelic.com/php_agent/release/ -O - | grep newrelic-php5 | cut -d '-' -f 3 | head -n 1)
+  latest=$(wget -c https://download.newrelic.com/php_agent/release/ -O - | grep newrelic-php5 | cut -d '-' -f 3 | sed -n 1p)
   url="https://download.newrelic.com/php_agent/release/newrelic-php5-${latest}-linux"
 else
   url="https://download.newrelic.com/php_agent/archive/${version}/newrelic-php5-${version}-linux"
@@ -78,7 +78,7 @@ if version_ge "$agent_version" "$first_signed"; then
   echo "signature of $file is valid for the key $fingerprint"
 
   # A signature covers the bytes, not the name: the first entry must be the folder named like the file
-  first_entry=$(tar -tzf "$work/$file" | head -n 1 || true)
+  first_entry=$(tar -tzf "$work/$file" | sed -n 1p)
   [ "$first_entry" = "${file%.tar.gz}/" ] || fail "the first entry of $file is '$first_entry', not '${file%.tar.gz}/'"
 else
   echo "skipped the signature check of $agent_version: it is below $first_signed, the first signed version"
