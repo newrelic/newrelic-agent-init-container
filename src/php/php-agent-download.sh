@@ -36,7 +36,8 @@ agent_version=${file#newrelic-php5-}
 agent_version=${agent_version%%-linux*}
 
 work=$(mktemp -d)
-trap 'rm -rf "$work"' EXIT
+# gpg starts an agent that removes its sockets when it stops: stop it first, and never fail the build over the cleanup
+trap 'gpgconf --kill all 2> /dev/null || true; rm -rf "$work" || true' EXIT
 
 fail() {
   echo "error: $*" >&2
