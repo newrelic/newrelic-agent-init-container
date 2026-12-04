@@ -18,3 +18,5 @@ spec:
         value: "30"
       - name: NEW_RELIC_STARTUP_DEBUG
         value: "true"
+      - name: NEW_RELIC_HOST
+        value: "collector.newrelic.com"
