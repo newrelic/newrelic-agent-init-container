@@ -3,7 +3,7 @@
 #    one init container will be created to copy the files to your app's container.
 #  - Grant the necessary access to the files in the `/instrumentation` directory.
 FROM alpine:latest@sha256:28bd5fe8b56d1bd048e5babf5b10710ebe0bae67db86916198a6eec434943f8b AS build
-RUN apk update && apk add ca-certificates && apk add --no-cache bash
+RUN apk update && apk add ca-certificates && apk add --no-cache bash gnupg jq
 ARG AGENT_VERSION
 ARG LIBC
 WORKDIR /instrumentation
