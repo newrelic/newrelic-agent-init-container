@@ -19,6 +19,11 @@ on:
         required: false
         default: true
         type: boolean
+      environment-name:
+        description: 'GitHub environment whose secrets and protection rules the job should use. Leave empty for none.'
+        required: false
+        default: ''
+        type: string
 # commented items below pertain to future work
 #      oci-registry:
 #        description: 'OCI registry URL for binary uploads (e.g., ghcr.io/newrelic/agents). Leave empty to skip binary upload.'
@@ -42,24 +47,25 @@ on:
 #        type: string
     secrets:
       FC_SYS_ID_CLIENT_ID:
-        required: true
+        required: false
       FC_SYS_ID_PR_KEY:
-        required: true
+        required: false
       AGENT_METADATA_ACTION_LICENSE_KEY:
         required: false
 
 jobs:
   test-agent-metadata-action:
     runs-on: ubuntu-latest
+    environment: ${{ inputs.environment-name }}
     continue-on-error: true
     steps:
       - name: Harden Runner
-        uses: step-security/harden-runner@e14015d583714f6e62063499dc959a02595150a1 # v2.21.1
+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
         with:
           disable-sudo: true
           egress-policy: audit
       - name: Run action
-        uses: newrelic/agent-metadata-action/send-metadata@399d5ba876e7d03bf6215f8283d72ffb8dc8240b # v1.7.0
+        uses: newrelic/agent-metadata-action/send-metadata@25403f2184f97d4f2b7518806c3f89f08324892a # v1.7.2
         with:
           newrelic-client-id: ${{ secrets.FC_SYS_ID_CLIENT_ID }}
           newrelic-private-key: ${{ secrets.FC_SYS_ID_PR_KEY }}
