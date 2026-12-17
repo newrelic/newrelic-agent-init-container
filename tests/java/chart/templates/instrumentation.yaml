@@ -12,3 +12,6 @@ spec:
   agent:
     language: java
     image: e2e/newrelic-java-init:e2e
+    env:
+      - name: NEW_RELIC_HOST
+        value: "collector.newrelic.com"
