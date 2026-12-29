@@ -47,7 +47,7 @@ fi
 
 # exit if invalid php x arch
 if [ "${arch}" = "aarch64" ]; then
-  if [ "${ZEND_API_NO}" = "20170218" ] || [ "${ZEND_API_NO}" = "20180731" ] || [ "${ZEND_API_NO}" = "20190902" ]; then
+  if [ "${ZEND_API_NO}" = "20190902" ]; then
     log "Invalid arch x php detected. ARM64 is only supported for PHP 8.0+. The install will now exit."
     exit 1
   fi
